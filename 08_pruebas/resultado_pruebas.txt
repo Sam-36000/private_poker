@@ -1,0 +1,239 @@
+Salida de 'make pruebas' (g++ con -std=c++11 -Wall -Wextra, Linux). Todas las suites deben terminar en TODO CORRECTO.
+
+./test_evaluador
+== Categorias de mano ==
+  OK     5-3-4-6-2 desordenada = escalera (alta 6)
+  OK     A-2-3-4-5 = escalera con carta alta 5 (no 14)
+  OK     5-5-6-8-9 = par (NO escalera)
+  OK     par de 5: desempate 5,9,8,6
+  OK     10-J-Q-K-A del mismo palo = escalera de color alta 14 (real)
+  OK     A-2-3-4-5 del mismo palo = escalera de color alta 5
+  OK     K-K-K-K-2 = poker, desempate 13,2
+  OK     8-8-8-3-3 = full, desempate 8,3
+  OK     cinco corazones sin consecutivas = color
+  OK     7-7-7-K-2 = trio
+  OK     10-10-4-4-J = doble par, desempate 10,4,11
+  OK     K-J-9-5-2 = carta alta
+
+== Comparacion de manos ==
+  OK     par de A con kicker 4 gana a par de A con kicker 3
+  OK     ... y al reves pierde
+  OK     par de K gana a par de 9
+  OK     full 8-3 gana a full 8-2
+  OK     escalera A-2-3-4-5 pierde contra 2-3-4-5-6
+  OK     misma mano con distintos palos = EMPATE
+
+== Orden de Tipo_mano ==
+  OK     Full > Trio
+  OK     Color > Escalera
+  OK     Full > Color
+  OK     Escalera_color > Poker
+  OK     Carta_alta < Par
+  OK     codigo_mano / mano_desde_codigo son inversas
+
+== Mejor mano de 7 cartas ==
+  OK     7 cartas: elige el color (mejor que el par de K)
+  OK     7 cartas: escalera 5-6-7-8-9
+
+Pruebas: 26   Falladas: 0
+TODO CORRECTO
+./test_mazo
+== Mazo ==
+  OK     un mazo nuevo tiene 52 cartas
+  OK     mazo ordenado: 52 cartas sin repetidas
+  OK     tras repartir 52 no quedan cartas
+  OK     repartir sin cartas devuelve una carta vacia (numero 0)
+  OK     200 barajadas: nunca aparecen cartas repetidas
+  OK     barajar cambia el orden del mazo
+
+Pruebas: 6   Falladas: 0
+TODO CORRECTO
+./test_apuestas
+== Escenario 1: A iguala, B completa, C pasa ==
+  OK     la apuesta a igualar en pre-flop es la ciega grande (20)
+  OK     empieza actuando A
+  OK     A hace Call
+  OK     ahora le toca a B
+  OK     B completa hasta 20
+  OK     B puso 10 mas (llega a 20)
+  OK     la ronda NO termina: la ciega grande aun tiene opcion
+  OK     la ciega grande puede subir
+  OK     C pasa (Check)
+  OK     ahora si termina la ronda
+  OK     bote = 60
+
+== Escenario 2: una subida reabre la ronda ==
+  OK     B sube a 60 (monto = total)
+  OK     B tiene 60 en la ronda
+  OK     subida minima siguiente = 60 + 40 = 100
+  OK     le toca a C
+  OK     C se retira
+  OK     la ronda no termino: A debe volver a actuar
+  OK     le toca a A otra vez
+  OK     A iguala 60
+  OK     ahora si termina
+  OK     bote = 140
+
+== Escenario 3: todos se retiran menos uno ==
+  OK     A sube a 60
+  OK     solo queda 1 jugador en la mano
+  OK     la ronda termina
+
+== Escenario 4: all-in corto ==
+  OK     A apuesta 500
+  OK     B no puede hacer Call (no le alcanza)
+  OK     B puede ir All-in
+  OK     B va All-in con 200
+  OK     B queda en All_in
+  OK     C iguala 500
+  OK     la ronda termina
+  OK     aportes: 500, 200, 500
+  OK     bote = 1200
+
+== Escenario 5: subida invalida ==
+  OK     subida minima = 100 + 80 = 180
+  OK     B no puede subir a 150
+  OK     se explica el motivo del rechazo
+  OK     el rechazo no cambia nada (sigue B, mismas fichas)
+  OK     B si puede subir a 180
+
+== Escenario 6: acciones prohibidas ==
+  OK     no se puede pasar con algo por igualar
+  OK     no hay Bet en pre-flop (ya hay apuesta)
+  OK     Fold si se puede
+
+== Escenario 7: todos pasan ==
+  OK     Fold no esta disponible si no hay nada que igualar
+  OK     falta que actue el ultimo
+  OK     ronda terminada con bote sin cambios
+
+== Escenario 8: apuesta minima ==
+  OK     Bet menor a la ciega grande se rechaza
+  OK     Raise sin apuesta previa se rechaza
+  OK     Bet de 20 (la ciega grande) si vale
+
+== Escenario 9: subida con apuesta previa propia (completar) ==
+  OK     A vuelve a actuar
+  OK     a A le faltan 200 (no 300)
+  OK     A sube a 700
+  OK     A puso 600 mas: le quedan 300 y su apuesta es 700
+
+Pruebas: 51   Falladas: 0
+TODO CORRECTO
+./test_bote
+== Bote simple ==
+  OK     gana B: se lleva las 300 fichas
+  OK     B termina con 1200
+  OK     el bote queda vacio
+
+== Empate con fichas sobrantes ==
+  OK     101 entre 2 ganadores: 51 y 50 (la sobrante al primero a la izquierda del dealer)
+  OK     no se pierde ninguna ficha
+
+== All-in con pilas distintas (botes laterales) ==
+  OK     A queda all-in
+  OK     A gana solo el bote principal (100 x 3 = 300)
+  OK     B gana el bote lateral (200 x 2 = 400)
+  OK     C no gana nada
+  OK     se reparten las 700 fichas completas
+
+== All-in corto que pierde: la apuesta no igualada se devuelve ==
+  OK     B gana 400 (200 de cada uno)
+  OK     a A se le devuelven las 300 que nadie igualo
+  OK     no se pierde ninguna ficha
+
+== Todos se retiran menos uno ==
+  OK     A se lleva las 90 fichas sin showdown
+
+Pruebas: 14   Falladas: 0
+TODO CORRECTO
+./test_cuentas
+== Hash ==
+  OK     misma sal y clave: mismo hash
+  OK     clave distinta: hash distinto
+  OK     sal distinta: hash distinto
+  OK     la sal tiene 8 caracteres
+
+== Cuenta ==
+  OK     clave correcta
+  OK     clave incorrecta se rechaza
+  OK     el hash no es la clave en texto plano
+  OK     retirar 400 deja 600
+  OK     no se puede retirar mas del saldo (no cambia nada)
+  OK     depositar 50
+
+== Gestor de cuentas ==
+  OK     registrar Ana
+  OK     saldo inicial correcto
+  OK     usuario repetido (sin distinguir mayusculas) se rechaza
+  OK     usuario con coma se rechaza
+  OK     usuario muy corto se rechaza
+  OK     clave muy corta se rechaza
+  OK     registrar luis
+  OK     login correcto (sin distinguir mayusculas del usuario)
+  OK     login con clave incorrecta falla
+  OK     login con usuario inexistente falla
+
+== Guardar y cargar ==
+  OK     guardar en archivo
+  OK     cargar el archivo
+  OK     ninguna linea danada
+  OK     se cargaron 2 cuentas
+  OK     usuario y saldo coinciden
+  OK     manos_jugadas coincide
+  OK     mejor_mano coincide
+  OK     balance negativo coincide
+  OK     saldo de luis coincide
+  OK     la clave sigue funcionando tras cargar (sal y hash guardados)
+
+== Archivo ausente y archivo danado ==
+  OK     archivo que no existe = primer arranque (cero cuentas)
+  OK     se carga la linea buena y se saltan las 2 danadas
+
+== Validaciones al cargar ==
+  OK     se cargan 2 cuentas validas y se saltan 4 con datos invalidos
+  OK     balance negativo y mejor_mano = -1 SI son validos
+
+== Recuperacion desde el temporal ==
+  OK     sin archivo real, se recupera desde el temporal
+  OK     si existe el archivo real, se ignora el temporal
+  OK     guardar en una carpeta inexistente devuelve false
+
+Pruebas: 37   Falladas: 0
+TODO CORRECTO
+./test_mano_completa
+== Mano completa hasta el showdown ==
+  OK     se puede iniciar la mano
+  OK     empieza en pre-flop
+  OK     las ciegas ya estan en el bote (10 + 20)
+  OK     cada jugador recibio 2 cartas
+  OK     todos igualan hasta el final sin errores
+  OK     la mano termino en showdown
+  OK     se repartieron las 5 comunitarias
+  OK     no se pierde ni se crea ninguna ficha (3000 en total)
+
+== Todos se retiran ==
+  OK     uno sube y los demas se retiran
+  OK     termina sin showdown
+  OK     hay un unico ganador
+  OK     se conservan las 3000 fichas
+
+== Heads-up (2 jugadores) ==
+  OK     heads-up: ciegas 10 + 20
+  OK     el dealer pone la ciega pequena
+  OK     pre-flop actua primero el dealer
+  OK     se juega la mano completa
+  OK     se conservan las 1000 fichas
+
+== Todos all-in: salta directo al showdown ==
+  OK     tras el all-in nadie puede apostar mas
+  OK     showdown con las 5 comunitarias
+  OK     se conservan las 1500 fichas (botes laterales)
+
+== Prueba de esfuerzo: 400 manos con acciones al azar ==
+  (se jugaron 294 manos)
+  OK     ninguna accion 'posible' fue rechazada y ningun jugador quedo bloqueado
+  OK     las fichas totales se conservaron en TODAS las manos
+
+Pruebas: 22   Falladas: 0
+TODO CORRECTO

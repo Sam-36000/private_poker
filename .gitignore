@@ -1,0 +1,22 @@
+# Ejecutables y archivos de compilacion
+*.exe
+*.o
+*.out
+poker
+test_evaluador
+test_mazo
+test_apuestas
+test_bote
+test_cuentas
+test_mano_completa
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.dev
+*.layout
+*.depend
+
+# Datos de usuarios: NUNCA se suben (cuentas y hashes)
+datos/*
+!datos/.gitkeep
